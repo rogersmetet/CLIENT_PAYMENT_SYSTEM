@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Payment | CLIENT PAYMENT SYSTEM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5f9;
+            color: #263248;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: #101d35;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd2dc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .amount {
+            background: #f3f5f9;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #d5a638;
+            color: #101d35;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e5b94c;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #101d35;
+            text-decoration: none;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #fff1d6;
+            color: #795300;
+        }
+
+        .success {
+            background: #e0f5e8;
+            color: #176b36;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>New M-Pesa Payment</h2>
+    <p class="subtitle">Create a payment request for your client.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Select Client</label>
+        <select name="client_id" id="client_id" required>
+            <option value="">-- Select Client --</option>
+            {% for client in clients %}
+                <option value="{{ client.id }}" data-phone="{{ client.phone }}">
+                    {{ client.full_name }} - {{ client.phone }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Payment Type</label>
+        <select name="item_type" id="item_type" required>
+            <option value="">-- Select Type --</option>
+            <option value="product">Product</option>
+            <option value="service">Service</option>
+        </select>
+
+        <label>Select Product / Service</label>
+        <select name="item_id" id="item_id" required>
+            <option value="">-- Select an item --</option>
+        </select>
+
+        <label>Amount (KES)</label>
+        <input type="text" id="amount" class="amount"
+               value="0.00" readonly>
+
+        <label>M-Pesa Phone Number</label>
+        <input type="tel" name="phone" id="phone"
+               placeholder="07XXXXXXXX" required>
+
+        <button type="submit">
+            SEND M-PESA STK PUSH
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+    const products = {{ products | tojson }};
+    const services = {{ services | tojson }};
+
+    const itemType = document.getElementById("item_type");
+    const itemSelect = document.getElementById("item_id");
+    const amountField = document.getElementById("amount");
+    const clientSelect = document.getElementById("client_id");
+    const phoneField = document.getElementById("phone");
+
+    itemType.addEventListener("change", function () {
+        itemSelect.innerHTML =
+            '<option value="">-- Select an item --</option>';
+
+        amountField.value = "0.00";
+
+        let items = [];
+
+        if (this.value === "product") {
+            items = products;
+        } else if (this.value === "service") {
+            items = services;
+        }
+
+        items.forEach(function (item) {
+            const option = document.createElement("option");
+
+            option.value = item.id;
+            option.textContent = item.item_name +
+                " - KES " + Number(item.price).toFixed(2);
+
+            option.dataset.price = item.price;
+
+            itemSelect.appendChild(option);
+        });
+    });
+
+    itemSelect.addEventListener("change", function () {
+        const selected = this.options[this.selectedIndex];
+
+        amountField.value = selected.dataset.price
+            ? Number(selected.dataset.price).toFixed(2)
+            : "0.00";
+    });
+
+    clientSelect.addEventListener("change", function () {
+        const selected = this.options[this.selectedIndex];
+
+        phoneField.value = selected.dataset.phone || "";
+    });
+</script>
+
+</body>
+</html>

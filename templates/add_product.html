@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | CLIENT PAYMENT SYSTEM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f3f5f9;
+            font-family: Arial, sans-serif;
+            color: #17243a;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #102544;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 7px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd3df;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 6px;
+            background: #d5a638;
+            color: #102544;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back {
+            display: inline-block;
+            margin-left: 10px;
+            color: #102544;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <div class="panel">
+
+        <h1>Add New Product</h1>
+        <p>Enter the product details below.</p>
+
+        <form method="POST">
+
+            <label>Product Name *</label>
+            <input type="text" name="product_name" required>
+
+            <label>SKU Code</label>
+            <input type="text" name="sku">
+
+            <label>Description</label>
+            <textarea name="description"></textarea>
+
+            <label>Price (KES) *</label>
+            <input type="number"
+                   name="price"
+                   min="0.01"
+                   step="0.01"
+                   required>
+
+            <button type="submit">Save Product</button>
+
+            <a href="{{ url_for('products.index') }}" class="back">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+</body>
+</html>

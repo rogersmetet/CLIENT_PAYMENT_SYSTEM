@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | CLIENT PAYMENT SYSTEM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f3f5f9;
+            font-family: Arial, sans-serif;
+            color: #17243a;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #102544;
+        }
+
+        .subtitle {
+            color: #68758a;
+        }
+
+        .button {
+            display: inline-block;
+            background: #d5a638;
+            color: #102544;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .button.secondary {
+            background: #102544;
+            color: white;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e8edf3;
+        }
+
+        th {
+            background: #102544;
+            color: white;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #e2f7eb;
+            color: #168044;
+        }
+
+        .inactive {
+            background: #fde8e8;
+            color: #b42318;
+        }
+
+        .empty {
+            text-align: center;
+            color: #68758a;
+            padding: 35px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Services Management</h1>
+            <div class="subtitle">
+                Register and manage services available for payment.
+            </div>
+        </div>
+
+        <div>
+            <a href="{{ url_for('services.add') }}" class="button">
+                + Add Service
+            </a>
+
+            <a href="{{ url_for('dashboard') }}" class="button secondary">
+                Dashboard
+            </a>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div style="
+                padding: 12px;
+                margin-bottom: 15px;
+                border-radius: 6px;
+                background: {% if category == 'success' %}#e0f5e8{% else %}#fff1d6{% endif %};
+                color: {% if category == 'success' %}#176b36{% else %}#795300{% endif %};
+            ">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="panel">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Service Name</th>
+                    <th>Service Code</th>
+                    <th>Description</th>
+                    <th>Price (KES)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for service in services %}
+                <tr>
+                    <td>{{ service.id }}</td>
+                    <td>{{ service.service_name }}</td>
+                    <td>{{ service.service_code or '-' }}</td>
+                    <td>{{ service.description or '-' }}</td>
+                    <td>{{ "{:,.2f}".format(service.price) }}</td>
+                    <td>
+                        {% if service.is_active %}
+                            <span class="status active">Active</span>
+                        {% else %}
+                            <span class="status inactive">Inactive</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty">
+                        No services registered yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+﻿# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database files
+database/
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+backups/
+*.bak
+*.backup
+*.sql
+
+# Logs
+logs/
+*.log
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+
+# Historical source backups
+*_before*.py
+*.py.bak
+*.py.backup
+
+# Historical source backups
+*_before*.py
+*.py.bak
+*.py.backup

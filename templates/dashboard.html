@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CLIENT PAYMENT SYSTEM</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5f9;
+            color: #17233b;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #101d35;
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 25px 18px;
+            overflow-y: auto;
+        }
+
+        .brand {
+            color: #e5b94c;
+            font-size: 19px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dce4f1;
+            text-decoration: none;
+            padding: 14px 13px;
+            margin-bottom: 7px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #263b5d;
+            color: #f0c75e;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+        }
+
+        .admin {
+            color: #59677c;
+            font-size: 14px;
+        }
+
+        .welcome {
+            background: #172c4d;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            color: #f0c75e;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: #d5deeb;
+        }
+
+        .section-title {
+            margin-bottom: 18px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 9px;
+            border: 1px solid #e4e9f0;
+            box-shadow: 0 3px 12px rgba(20, 40, 70, 0.04);
+        }
+
+        .card p {
+            color: #69778d;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 25px;
+            color: #172c4d;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            border-radius: 9px;
+            border: 1px solid #e4e9f0;
+        }
+
+        .panel p {
+            color: #69778d;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .logout {
+            background: #8f2937;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 950px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            CLIENT PAYMENT<br>
+            SYSTEM
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="active">Dashboard</a>
+
+        <a href="{{ url_for('clients.index') }}">Clients</a>
+
+        <a href="{{ url_for('products.index') }}">Products</a>
+
+        <a href="{{ url_for('services.index') }}">Services</a>
+
+        <a href="{{ url_for('payments.new_payment') }}">New Payment</a>
+
+        <a href="#">Payment Records</a>
+        <a href="#">M-Pesa Transactions</a>
+        <a href="#">Receipts</a>
+        <a href="#">Reports</a>
+        <a href="#">Settings</a>
+
+        <a href="{{ url_for('auth.logout') }}" class="logout">Logout</a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h1>Administrator Dashboard</h1>
+
+            <div class="admin">
+                Administrator: <strong>{{ admin_name }}</strong>
+            </div>
+        </div>
+
+        <section class="welcome">
+            <h2>Welcome, {{ admin_name }}!</h2>
+            <p>
+                Manage products, services, clients and M-Pesa payments
+                from one place.
+            </p>
+        </section>
+
+        <h2 class="section-title">Payment Overview</h2>
+
+        <section class="cards">
+
+    <div class="card">
+        <p>Total Collections</p>
+        <h3>KES {{ "{:,.2f}".format(stats.total_collections or 0) }}</h3>
+    </div>
+
+    <div class="card">
+        <p>Successful Payments</p>
+        <h3>{{ stats.successful_payments or 0 }}</h3>
+    </div>
+
+    <div class="card">
+        <p>Initiated Payments</p>
+        <h3>{{ stats.initiated_payments or 0 }}</h3>
+    </div>
+
+    <div class="card">
+        <p>Pending Payments</p>
+        <h3>{{ stats.pending_payments or 0 }}</h3>
+    </div>
+
+    <div class="card">
+        <p>Failed Payments</p>
+        <h3>{{ stats.failed_payments or 0 }}</h3>
+    </div>
+
+    <div class="card">
+        <p>Cancelled Payments</p>
+        <h3>{{ stats.cancelled_payments or 0 }}</h3>
+    </div>
+
+</section>
+
+        <section class="panel">
+            <h2>System Overview</h2>
+
+            <p>
+                Welcome to your payment management platform.
+                You can manage customers, register products and services,
+                initiate M-Pesa STK Push requests and monitor transactions.
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>
